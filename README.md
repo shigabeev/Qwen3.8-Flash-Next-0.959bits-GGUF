@@ -67,15 +67,7 @@ curl -fsS http://127.0.0.1:18086/v1/chat/completions \
   -d '{"model":"candidate","messages":[{"role":"user","content":"What is 2 + 2?"}],"temperature":0,"seed":217,"max_tokens":32,"chat_template_kwargs":{"enable_thinking":false}}'
 ```
 
-All three files are required for one inference configuration.
-
-| Required file | Role | Size |
-| --- | --- | ---: |
-| [trunk.gguf](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF/blob/main/checkpoint/trunk.gguf) | Mixed-precision model trunk with 130 routed experts per layer (`-m`) | 13.05 GB |
-| [ple-lookup.gguf](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF/blob/main/checkpoint/ple-lookup.gguf) | Four-head IQ4_NL n-gram lookup table (`--ple`) | 7.20 GB |
-| [expert-repair-lora.gguf](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF/blob/main/checkpoint/expert-repair-lora.gguf) | Rank-8 FP16 expert repair adapter (`--lora-scaled`, scale 1) | 0.96 GB |
-
-[Exact inference flags](REPRODUCE.md#inference-with-the-release-files)
+The runtime needs the [trunk](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF/blob/main/checkpoint/Qwen3.8-Flash-Next-16GB-REAP25-IQ2_XXS.gguf), [lookup table](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF/blob/main/checkpoint/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ2_XS-00002-of-00002.gguf) and [expert-repair adapter](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF/blob/main/checkpoint/Qwen3.8-Flash-Next-16GB-REAP25-adapter.gguf). For custom launchers use `-m`, `--ple`, and `--lora-scaled` together. [Exact inference flags](REPRODUCE.md#inference-with-the-release-files)
 
 ## How this gets below one effective bit
 

@@ -6,9 +6,9 @@ checkpoint="${GGUF_DIR:-$root/checkpoint}"
 server="${LLAMA_SERVER:-llama-server}"
 port="${PORT:-18086}"
 
-trunk="$checkpoint/trunk.gguf"
-lookup="$checkpoint/ple-lookup.gguf"
-adapter="$checkpoint/expert-repair-lora.gguf"
+trunk="$checkpoint/Qwen3.8-Flash-Next-16GB-REAP25-IQ2_XXS.gguf"
+lookup="$checkpoint/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ2_XS-00002-of-00002.gguf"
+adapter="$checkpoint/Qwen3.8-Flash-Next-16GB-REAP25-adapter.gguf"
 
 for file in "$trunk" "$lookup" "$adapter"; do
     if [[ ! -r "$file" ]]; then
