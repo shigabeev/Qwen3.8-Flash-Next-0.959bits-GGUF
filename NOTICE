@@ -1,0 +1,15 @@
+Flash-Next 0.959 effective BPW recovery checkpoint
+
+Underlying model: Qwen/Qwen3.8-Flash-Next, Copyright (c) 2026 Qwen.
+Qwen Community License 1.0 is included as LICENSE.
+
+Model trunk and expert recovery weights are derived from
+https://huggingface.co/anik-jha/Qwen3.8-Flash-Next-16GB-GGUF/tree/34541a95416402e67e5f066023e58fa60d5bc10a
+The conversion preserves all 130 routed experts, narrows the original n-gram
+table metadata to four retained lookup heads, and stores the rank-8 recovery
+adapter tensors in FP16.
+
+The four-head detached table is repacked from packed IQ4_NL rows of the
+SC117 Flash-Next abliterated GGUF n-gram table. The SC117 Hub card lists
+Apache-2.0, included as LICENSE-SC117-Apache-2.0.txt.
+https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF

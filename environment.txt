@@ -1,0 +1,15 @@
+Linux x86_64
+Python 3.14.4
+Python 3.11.14
+Training packages: 0.36.2 2.4.6 2.6.0+cu124 CUDA 12.4
+Grader NumPy: 2.3.5
+bubblewrap 0.11.1
+NVIDIA GeForce RTX 4090, 580.178.04, 24564 MiB
+NVIDIA GeForce RTX 4090, 580.178.04, 24564 MiB
+version: 1.0.0-dev (build 12359, commit b1b770d90)
+built with GNU 13.3.0 for Linux x86_64
+2085180fafb6a9ddc87f627071c51af8719d1c7ec987e0a1c0d76d5f1ef17538  llama-server
+1790836d4e7d990ac2d8abd6637e9063781859b6e978d1cbcc34a65525a208e8  llama-tokenize
+5d451869bcbe5d9c178cefc44a875799720726563b05563dc24953136f85da67  libllama.so.1
+543a065a12a6bfa7a99e0d98ea35fe68c7944c404e1f3d1849292e7b29812db7  libggml.so.1
+a845e00d5ba164dd44fad677d63ac970876f3f24b630a23de96268a02f348598  libggml-cuda.so

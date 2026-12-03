@@ -1,0 +1,239 @@
+{
+  "checkpoint": "reap16-4head-recovery",
+  "checkpoint_bytes": 21204165504,
+  "stamp_utc": "2026-11-24T13:41:16.539126+00:00",
+  "platform": {
+    "gpu_count_visible": 1,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "driver": "580.178.04",
+    "gpu_capacity_mib": 24564,
+    "runtime": "llama.cpp b12359-b1b770d90",
+    "context_allocated_tokens": 16384,
+    "parallel_slots": 4,
+    "context_tokens_per_slot": 4096,
+    "kv_cache_type": "f16",
+    "lookup_mode": "mmap"
+  },
+  "archived_full_run_engine_arguments_sha256": "18e541acf5c0d09f5f19df7e16ea40d0361f10899637e7658228ac6169113d89",
+  "test": {
+    "concurrent_requests": 1,
+    "request": {
+      "model": "candidate",
+      "temperature": 0,
+      "seed": 217,
+      "max_tokens": 192,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a Python function first_unique_index(text: str) -> int that returns the index of the first character occurring exactly once, or -1 if none exists. Write the Python function only, with a short docstring and one example."
+        }
+      ]
+    },
+    "response": "```python\ndef first_unique_index(text: str) -> int:\n    \"\"\"\n    Returns the index of the first character that occurs exactly once in the string,\n    or -1 if no such character exists.\n    \n    Example:\n    >>> first_unique_index(\"abab\")\n    0\n    >>> first_unique_index(\"aabb\")\n    2\n    >>> first_unique_index(\"abcabc\")\n    -1\n    \"\"\"\n    for i, char in enumerate(text):\n        if text.count(char) == 1:\n            return i\n    return -1\n```",
+    "prompt_tokens": 59,
+    "completion_tokens": 128,
+    "finish_reason": "stop",
+    "prompt_tokens_per_s": 107.46773235798777,
+    "decode_tokens_per_s": 22.9981679333466,
+    "request_wall_s": 6.074,
+    "model_available_s": 3.29
+  },
+  "memory": {
+    "target_sampling_interval_s": 0.25,
+    "sample_errors": [],
+    "board_baseline_mib": {
+      "samples": 4,
+      "min": 6,
+      "median": 6.0,
+      "peak": 6
+    },
+    "request_board_peak_mib": 14645,
+    "request_worker_peak_mib": 14634,
+    "all_phases_worker_peak_mib": 14634,
+    "request_peak_host_rss_kib": 1318080,
+    "phases": {
+      "startup": {
+        "board_used_mib": {
+          "samples": 13,
+          "min": 6,
+          "median": 12507,
+          "peak": 14627
+        },
+        "worker_used_mib": {
+          "samples": 13,
+          "min": 0,
+          "median": 12496,
+          "peak": 14616
+        },
+        "host_VmRSS_kib": {
+          "samples": 13,
+          "min": 23052,
+          "median": 874256,
+          "peak": 13052672
+        },
+        "host_VmHWM_kib": {
+          "samples": 13,
+          "min": 23052,
+          "median": 13051644,
+          "peak": 13052672
+        },
+        "host_RssAnon_kib": {
+          "samples": 13,
+          "min": 5580,
+          "median": 174192,
+          "peak": 345560
+        },
+        "host_RssFile_kib": {
+          "samples": 13,
+          "min": 17472,
+          "median": 589924,
+          "peak": 12870176
+        },
+        "host_RssShmem_kib": {
+          "samples": 13,
+          "min": 0,
+          "median": 8192,
+          "peak": 44188
+        }
+      },
+      "idle": {
+        "board_used_mib": {
+          "samples": 5,
+          "min": 14627,
+          "median": 14627,
+          "peak": 14627
+        },
+        "worker_used_mib": {
+          "samples": 5,
+          "min": 14616,
+          "median": 14616,
+          "peak": 14616
+        },
+        "host_VmRSS_kib": {
+          "samples": 5,
+          "min": 874420,
+          "median": 874420,
+          "peak": 874420
+        },
+        "host_VmHWM_kib": {
+          "samples": 5,
+          "min": 13051644,
+          "median": 13051644,
+          "peak": 13051644
+        },
+        "host_RssAnon_kib": {
+          "samples": 5,
+          "min": 345664,
+          "median": 345664,
+          "peak": 345664
+        },
+        "host_RssFile_kib": {
+          "samples": 5,
+          "min": 484568,
+          "median": 484568,
+          "peak": 484568
+        },
+        "host_RssShmem_kib": {
+          "samples": 5,
+          "min": 44188,
+          "median": 44188,
+          "peak": 44188
+        }
+      },
+      "request": {
+        "board_used_mib": {
+          "samples": 24,
+          "min": 14635,
+          "median": 14645.0,
+          "peak": 14645
+        },
+        "worker_used_mib": {
+          "samples": 24,
+          "min": 14624,
+          "median": 14634.0,
+          "peak": 14634
+        },
+        "host_VmRSS_kib": {
+          "samples": 24,
+          "min": 1104792,
+          "median": 1295328.0,
+          "peak": 1318080
+        },
+        "host_VmHWM_kib": {
+          "samples": 24,
+          "min": 13051644,
+          "median": 13051644.0,
+          "peak": 13051644
+        },
+        "host_RssAnon_kib": {
+          "samples": 24,
+          "min": 534832,
+          "median": 696360.0,
+          "peak": 696360
+        },
+        "host_RssFile_kib": {
+          "samples": 24,
+          "min": 525772,
+          "median": 554780.0,
+          "peak": 577532
+        },
+        "host_RssShmem_kib": {
+          "samples": 24,
+          "min": 44188,
+          "median": 44188.0,
+          "peak": 44188
+        }
+      },
+      "after_request": {
+        "board_used_mib": {
+          "samples": 5,
+          "min": 14645,
+          "median": 14645,
+          "peak": 14645
+        },
+        "worker_used_mib": {
+          "samples": 5,
+          "min": 14634,
+          "median": 14634,
+          "peak": 14634
+        },
+        "host_VmRSS_kib": {
+          "samples": 5,
+          "min": 1318872,
+          "median": 1318872,
+          "peak": 1318872
+        },
+        "host_VmHWM_kib": {
+          "samples": 5,
+          "min": 13051644,
+          "median": 13051644,
+          "peak": 13051644
+        },
+        "host_RssAnon_kib": {
+          "samples": 5,
+          "min": 696360,
+          "median": 696360,
+          "peak": 696360
+        },
+        "host_RssFile_kib": {
+          "samples": 5,
+          "min": 578324,
+          "median": 578324,
+          "peak": 578324
+        },
+        "host_RssShmem_kib": {
+          "samples": 5,
+          "min": 44188,
+          "median": 44188,
+          "peak": 44188
+        }
+      }
+    },
+    "notes": "NVML per-process memory from NVIDIA SMI. /proc/<pid>/status RSS includes mapped file pages resident in the process. RSS is not a system RAM requirement or an accounting of all kernel page cache."
+  },
+  "cleanup": "Temporary worker exited after its single smoke-test request"
+}
