@@ -4,15 +4,15 @@ The winning checkpoint is **REAP16 with four lookup heads and the rank-8 repair 
 
 ## Inference with the release files
 
-Download all three GGUF files into one directory. Their original filenames, byte counts, and roles are below.
+Download all three GGUF files into one directory. Use these filenames from the Hugging Face inference release. Earlier benchmark logs record the original names.
 
 | Role | File | Bytes |
 | --- | --- | ---: |
-| 130-expert trunk | `Qwen3.8-Flash-Next-16GB-REAP25-IQ2_XXS.gguf` | 13,045,640,480 |
-| Detached lookup table, retained heads 2, 3, 13, 15 | `Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ2_XS-00002-of-00002.gguf` | 7,200,037,184 |
-| Rank-8 expert repair, exported in FP16 | `Qwen3.8-Flash-Next-16GB-REAP25-adapter.gguf` | 958,487,840 |
+| 130-expert trunk | `trunk.gguf` | 13,045,640,480 |
+| Detached lookup table, retained heads 2, 3, 13, 15 | `ple-lookup.gguf` | 7,200,037,184 |
+| Rank-8 expert repair, exported in FP16 | `expert-repair-lora.gguf` | 958,487,840 |
 
-The lookup table's filename comes from its SC117 source shard. Pass it explicitly with `--ple`. The effective BPW calculation is `8 × 21,204,165,504 / 176,943,899,520`. The denominator is the original full text-model parameter count, and the numerator includes the trunk, PLE, and adapter.
+Pass the lookup table explicitly with `--ple`. The effective BPW calculation is `8 × 21,204,165,504 / 176,943,899,520`. The denominator is the original full text-model parameter count, and the numerator includes the trunk, PLE, and adapter.
 
 The measured runtime was Linux x86_64 on two RTX 4090s, using CUDA llama.cpp tag `b12359` at `b1b770d90d94cad9e9ea5b993bdbc383a522fb28`. The full suite used one worker per GPU and four 4,096-token slots per worker. The command below starts one of those workers. Point `LLAMA_BIN` at the directory containing the pinned executable and shared libraries, and `GGUF_DIR` at the downloaded checkpoint directory.
 
@@ -21,9 +21,9 @@ export LLAMA_BIN=/path/to/llama-b12359
 export GGUF_DIR=/path/to/gguf-files
 
 CUDA_VISIBLE_DEVICES=0 "$LLAMA_BIN/llama-server" \
-  -m "$GGUF_DIR/Qwen3.8-Flash-Next-16GB-REAP25-IQ2_XXS.gguf" \
-  --ple "$GGUF_DIR/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ2_XS-00002-of-00002.gguf" \
-  --lora-scaled "$GGUF_DIR/Qwen3.8-Flash-Next-16GB-REAP25-adapter.gguf:1" \
+  -m "$GGUF_DIR/trunk.gguf" \
+  --ple "$GGUF_DIR/ple-lookup.gguf" \
+  --lora-scaled "$GGUF_DIR/expert-repair-lora.gguf:1" \
   --alias candidate --host 127.0.0.1 --port 18086 \
   --ctx-size 16384 --parallel 4 --threads 6 --threads-batch 6 \
   --load-mode mmap --lazy-mode on --cache-ram 0 --cache-type-k f16 --cache-type-v f16 \
@@ -148,9 +148,9 @@ PY
 mv recovery/runs/reap16-4head-recovery/full recovery/recorded-final
 python3 -u recovery/benchmark.py \
   --name reap16-4head-recovery --mode full \
-  --model "$GGUF_DIR/Qwen3.8-Flash-Next-16GB-REAP25-IQ2_XXS.gguf" \
-  --ple "$GGUF_DIR/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ2_XS-00002-of-00002.gguf" \
-  --adapter "$GGUF_DIR/Qwen3.8-Flash-Next-16GB-REAP25-adapter.gguf" --scale 1
+  --model "$GGUF_DIR/trunk.gguf" \
+  --ple "$GGUF_DIR/ple-lookup.gguf" \
+  --adapter "$GGUF_DIR/expert-repair-lora.gguf" --scale 1
 
 python3 recovery/report.py --raw recovery --output fresh-run-report.md
 ```

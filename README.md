@@ -1,10 +1,10 @@
-# Qwen3.8 Flash-Next · 1 effective bit per weight
+# Qwen3.8 Flash-Next · 0.959 effective bits per weight
 
 **0.959 effective bits per weight · 21.2 GB download · 14.29 GiB peak worker VRAM on one RTX 4090**
 
 Run a text-only build of Qwen’s **125B-core, 6B-active Flash-Next MoE** on one RTX 4090 with CUDA llama.cpp. It decoded a short request at **23 tok/s** and passed **137 of 164 HumanEval+ tasks (83.5%)**, compared with **152 of 164 (92.7%)** for the 68.47 GB unpruned SC117 IQ2_XS reference on the same test. [Qwen architecture](https://huggingface.co/Qwen/Qwen3.8-Flash-Next#model-overview) · [Raw one-GPU run](reports/one-4090-smoke.json) · [Matched results](reports/flash-next-subbit-recovery-report.md)
 
-[Run locally](#run-locally) · [Quality and trade-offs](#quality-and-trade-offs) · [Reproduce the results](REPRODUCE.md) · [Download GGUF weights on Hugging Face](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-1bit-GGUF)
+[Run locally](#run-locally) · [Quality and trade-offs](#quality-and-trade-offs) · [Reproduce the results](REPRODUCE.md) · [Download GGUF weights on Hugging Face](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF)
 
 ![Qwen3.8 Flash-Next on one RTX 4090. 14.29 GiB of peak worker VRAM, 21.2 GB download and 0.959 effective bits per weight. HumanEval+ scores of 83.5% for this build and 92.7% for the SC117 IQ2_XS reference.](assets/flash-next-21gb.png)
 
@@ -53,8 +53,8 @@ export LLAMA_SERVER="$PWD/llama.cpp/build/bin/llama-server"
 With the pinned `llama-server` available on your PATH or set in `LLAMA_SERVER`, download the release from Hugging Face and launch the model.
 
 ```bash
-hf download frappuccino/Qwen3.8-Flash-Next-1bit-GGUF --local-dir flash-next-1bit
-cd flash-next-1bit
+hf download frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF --local-dir flash-next-0.959bits
+cd flash-next-0.959bits
 python3 verify_release.py --scope checkpoint
 CUDA_VISIBLE_DEVICES=0 bash run.sh
 ```
@@ -67,11 +67,19 @@ curl -fsS http://127.0.0.1:18086/v1/chat/completions \
   -d '{"model":"candidate","messages":[{"role":"user","content":"What is 2 + 2?"}],"temperature":0,"seed":217,"max_tokens":32,"chat_template_kwargs":{"enable_thinking":false}}'
 ```
 
-The runtime needs the [trunk](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-1bit-GGUF/blob/main/checkpoint/Qwen3.8-Flash-Next-16GB-REAP25-IQ2_XXS.gguf), [lookup table](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-1bit-GGUF/blob/main/checkpoint/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ2_XS-00002-of-00002.gguf) and [expert-repair adapter](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-1bit-GGUF/blob/main/checkpoint/Qwen3.8-Flash-Next-16GB-REAP25-adapter.gguf). For custom launchers use `-m`, `--ple`, and `--lora-scaled` together. [Exact inference flags](REPRODUCE.md#inference-with-the-release-files)
+All three files are required for one inference configuration.
+
+| Required file | Role | Size |
+| --- | --- | ---: |
+| [trunk.gguf](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF/blob/main/checkpoint/trunk.gguf) | Mixed-precision model trunk with 130 routed experts per layer (`-m`) | 13.05 GB |
+| [ple-lookup.gguf](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF/blob/main/checkpoint/ple-lookup.gguf) | Four-head IQ4_NL n-gram lookup table (`--ple`) | 7.20 GB |
+| [expert-repair-lora.gguf](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF/blob/main/checkpoint/expert-repair-lora.gguf) | Rank-8 FP16 expert repair adapter (`--lora-scaled`, scale 1) | 0.96 GB |
+
+[Exact inference flags](REPRODUCE.md#inference-with-the-release-files)
 
 ## How this gets below one effective bit
 
-The complete package is 21,204,165,504 bytes. Multiply by eight and divide by **176,943,899,520 elements in the original text model**, including its lookup tensor. That gives **0.959 effective BPW**. The `1bit` in the repository name rounds this package-wide ratio. The release prunes experts and lookup entries and stores the remaining tensors in mixed precision, averaging **3.47 bits per stored element**, including GGUF overhead.
+The complete package is 21,204,165,504 bytes. Multiply by eight and divide by **176,943,899,520 elements in the original text model**, including its lookup tensor. That gives **0.959 effective BPW**. The release prunes experts and lookup entries and stores the remaining tensors in mixed precision, averaging **3.47 bits per stored element**, including GGUF overhead.
 
 The trunk comes from anik-jha’s REAP checkpoint with 130 routed experts per layer. This build keeps four of 16 lookup heads and uses the donor’s rank-8 expert-repair adapter in FP16. [Pinned REAP donor](https://huggingface.co/anik-jha/Qwen3.8-Flash-Next-16GB-GGUF/tree/34541a95416402e67e5f066023e58fa60d5bc10a) · [File manifest](release-manifest.json)
 
@@ -79,6 +87,6 @@ The trunk comes from anik-jha’s REAP checkpoint with 130 routed experts per la
 
 The [reproduction guide](REPRODUCE.md) covers rebuilding the exact GGUF files, regenerating responses, and replaying the scores without a GPU. The [bundle](reports/flash-next-reproduction.zip) includes the code, test inputs where redistributable, all 618 winning outputs, and item-level grades.
 
-If you try it, share your GPU, host RAM, context, speed and peak VRAM in [Community](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-1bit-GGUF/discussions). A task that failed and the prompt that reproduces it are especially helpful.
+If you try it, share your GPU, host RAM, context, speed and peak VRAM in [Community](https://huggingface.co/frappuccino/Qwen3.8-Flash-Next-0.959bits-GGUF/discussions). A task that failed and the prompt that reproduces it are especially helpful.
 
 Weights are distributed under the [Qwen Community License 1.0](LICENSE). [Source credits and benchmark licenses](ATTRIBUTION.md)

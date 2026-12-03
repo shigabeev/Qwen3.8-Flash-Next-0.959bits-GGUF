@@ -2,17 +2,17 @@
   "verified": true,
   "files": [
     {
-      "path": "checkpoint/Qwen3.8-Flash-Next-16GB-REAP25-IQ2_XXS.gguf",
+      "path": "checkpoint/trunk.gguf",
       "bytes": 13045640480,
       "sha256": "f294044f0b281fc5a9a9b5e4a3b4e8c64bfccb19b9ae674525a254179eb3eade"
     },
     {
-      "path": "checkpoint/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ2_XS-00002-of-00002.gguf",
+      "path": "checkpoint/ple-lookup.gguf",
       "bytes": 7200037184,
       "sha256": "68d4467dbae61cc99da4d4e7be92cfc886f762cff7f6ad91a2542ce8ef21fb7e"
     },
     {
-      "path": "checkpoint/Qwen3.8-Flash-Next-16GB-REAP25-adapter.gguf",
+      "path": "checkpoint/expert-repair-lora.gguf",
       "bytes": 958487840,
       "sha256": "ea9e1812690613d3108c98321c83fba33e0c0497a6d2f8edfeebd48aaf143a8b"
     }
